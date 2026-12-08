@@ -40,7 +40,7 @@
     gtag('config', 'G-GY3DYE1NW1');
   </script>
 </head>
-<body>
+<body class="tool-page">
   <header class="top">
     <nav class="left">
       <a class="navlink" href="./index.html">⟵ Home</a>
@@ -54,7 +54,16 @@
     <audio id="clickSfx"></audio>
   </header>
 
-  <main class="wrap">
+  <main class="wrap tool-wrap">
+    <section class="preview-deck" aria-label="Live preview">
+      <div class="preview-label" aria-hidden="true"><span></span> LIVE PREVIEW</div>
+      <div class="stage">
+      <canvas id="asciiCanvas"></canvas>
+      <video id="vid" autoplay playsinline muted></video>
+    </div>
+      <div id="status" class="status" role="status">Waiting for camera…</div>
+    </section>
+
     <details class="panel" open>
       <summary>🎛️ Settings</summary>
       <div class="row">
@@ -81,12 +90,6 @@
       </div>
     </details>
 
-    <section class="stage">
-      <canvas id="asciiCanvas"></canvas>
-      <video id="vid" autoplay playsinline muted></video>
-    </section>
-
-    <div id="status" class="status">Waiting for camera…</div>
   </main>
 
   <script src="./ascii.js"></script>
