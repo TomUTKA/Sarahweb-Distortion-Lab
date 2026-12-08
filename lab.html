@@ -47,7 +47,7 @@
   </style>
 </head>
 
-<body>
+<body class="tool-page">
   <!-- Top bar -->
   <header class="top">
     <nav class="left">
@@ -64,7 +64,16 @@
   </header>
 
   <!-- Controls -->
-  <main class="wrap">
+  <main class="wrap tool-wrap">
+    <section class="preview-deck" aria-label="Live preview">
+      <div class="preview-label" aria-hidden="true"><span></span> LIVE PREVIEW</div>
+      <div class="stage">
+      <canvas id="gl"></canvas>
+      <video id="vid" autoplay playsinline muted></video>
+    </div>
+      <div id="status" class="status" role="status">Waiting for camera…</div>
+    </section>
+
     <!-- Core controls -->
     <details class="panel" open>
       <summary>🎛️ Core Controls</summary>
@@ -77,7 +86,7 @@
     </details>
 
     <!-- Effects toggles -->
-    <details class="panel" open>
+    <details class="panel effects-panel" open>
       <summary>✨ Effects (toggle)</summary>
 
       <!-- Randomize pool controls -->
@@ -139,15 +148,14 @@
       </div>
     </details>
 
-    <!-- Output -->
-    <section class="stage">
-      <canvas id="gl"></canvas>
-      <video id="vid" autoplay playsinline muted></video>
-    </section>
-
-    <div id="status" class="status">Waiting for camera…</div>
   </main>
 
+  <script>
+    // Keep the full controls expanded on desktop and compact on a phone.
+    if (matchMedia('(max-width: 700px), (max-width: 1024px) and (max-height: 500px) and (orientation: landscape)').matches) {
+      document.querySelector('.effects-panel').removeAttribute('open');
+    }
+  </script>
   <script src="./lab.js"></script>
 </body>
 </html>
